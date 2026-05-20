@@ -1,0 +1,107 @@
+{
+  "model_name": "PhysicalPropertyEstimator",
+  "version": "1.0.0",
+  "backbone": "EfficientNetB1",
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "input_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "input_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "output_names": [
+    "weight_g",
+    "volume_cm3",
+    "density_gcm3"
+  ],
+  "output_units": [
+    "grams",
+    "cubic centimeters",
+    "g/cm3"
+  ],
+  "normalization": {
+    "weight": "log1p",
+    "volume": "log1p",
+    "density": "linear"
+  },
+  "classes": [
+    "rice",
+    "pasta",
+    "salad",
+    "chicken",
+    "fish",
+    "beef",
+    "pork",
+    "vegetables",
+    "soup",
+    "bread",
+    "egg",
+    "tofu",
+    "noodles",
+    "sandwich",
+    "burger",
+    "pizza",
+    "sushi",
+    "fruit",
+    "dessert",
+    "other"
+  ],
+  "training_samples": 2000,
+  "metrics": {
+    "weight_g": {
+      "MAE": 197.8874,
+      "MAPE": 124.3258,
+      "R\u00b2": -0.013
+    },
+    "volume_cm3": {
+      "MAE": 306.8735,
+      "MAPE": 167.137,
+      "R\u00b2": -0.0421
+    },
+    "density_gcm3": {
+      "MAE": 0.179,
+      "MAPE": 30.1518,
+      "R\u00b2": -0.0386
+    }
+  },
+  "density_table": {
+    "apple": 0.8,
+    "banana": 0.96,
+    "orange": 0.84,
+    "grape": 0.6,
+    "watermelon": 0.6,
+    "strawberry": 0.73,
+    "tomato": 0.94,
+    "carrot": 0.64,
+    "potato": 1.08,
+    "onion": 0.72,
+    "chicken": 1.06,
+    "beef": 1.08,
+    "fish": 0.95,
+    "egg": 1.03,
+    "rice": 0.8,
+    "pasta": 1.1,
+    "bread": 0.3,
+    "cheese": 1.1,
+    "milk": 1.03,
+    "butter": 0.91,
+    "tofu": 1.02,
+    "aluminum_can": 2.7,
+    "steel_can": 7.85,
+    "glass_bottle": 2.5,
+    "plastic_bottle": 0.97,
+    "ceramic_mug": 2.2,
+    "paper_book": 0.8,
+    "wood_block": 0.6,
+    "metal_spoon": 7.85,
+    "cotton_towel": 0.08
+  }
+}

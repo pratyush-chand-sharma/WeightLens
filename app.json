@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "WeightLens",
+    "slug": "WeightLens",
+    "version": "1.0.0",
+    "scheme": "weightlens",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0A0F"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.WeightLens"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0A0F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.WeightLens"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "react-native-fast-tflite"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "0161c381-baa1-4ebd-be4e-949bcd933185"
+      }
+    }
+  }
+}
