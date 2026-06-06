@@ -31,7 +31,7 @@ function fmt(val: number, decimals = 1): string {
 
 export default function CameraScreen() {
   const router = useRouter();
-  const { runScan, saveScan, currentScan, inferenceStatus } = useScanStore();
+  const { runScan, saveScan, currentScan, inferenceStatus, error } = useScanStore();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const [permission, requestPermission] = useCameraPermissions();
@@ -176,6 +176,12 @@ export default function CameraScreen() {
               <Text style={styles.scanButtonText}>⚡  Scan Object</Text>
             )}
           </TouchableOpacity>
+
+          {error && inferenceStatus === 'error' && (
+            <View style={styles.errorMessage}>
+              <Text style={styles.errorText}>{error}</Text>
+            </View>
+          )}
         </View>
 
         {currentScan && inferenceStatus === 'complete' && (
@@ -335,6 +341,19 @@ const styles = StyleSheet.create({
   scanButtonDisabled: { opacity: 0.35 },
   scanButtonText: { fontSize: 15, fontWeight: '700', color: '#fff', letterSpacing: 0.3 },
   scanningRow: { flexDirection: 'row', alignItems: 'center' },
+  errorMessage: {
+    marginTop: 12,
+    padding: 12,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255,107,107,0.12)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,107,107,0.25)',
+  },
+  errorText: {
+    fontSize: 13,
+    color: C.coral,
+    textAlign: 'center',
+  },
   resultSection: { paddingHorizontal: 20, paddingTop: 24 },
   resultHeader: {
     flexDirection: 'row',
